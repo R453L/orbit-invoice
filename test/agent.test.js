@@ -52,3 +52,13 @@ test("MCP: initialize, list tools, unknown method", async () => {
   assert.equal((await handle({id:3,method:"nope"})).error.code, -32601);
   assert.equal(await handle({method:"notifications/initialized"}), null);
 });
+test("the same transaction seen twice counts once, UNDERPAID never duplicates", () => {
+  const i = inv();
+  const e = entry(i, "19.9999999", 10);
+  const r = evaluateTransactions(i, [e, structuredClone(e), structuredClone(e)]);
+  assert.equal(r.ok, false);
+  assert.equal(r.reasons.length, 1);
+  assert.equal(r.reasonCodes.filter((c) => c.code === "UNDERPAID").length, 1);
+  assert.equal(r.reasonCodes[0].shortfallStroops, "1");
+  assert.equal(r.parts.length, 1);
+});

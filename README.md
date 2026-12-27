@@ -1,6 +1,6 @@
 # Orbit Invoice
 
-36 of 36 tests pass offline, 3 real Stellar testnet XLM transactions and
+38 of 38 tests pass offline, 3 real Stellar testnet XLM transactions and
 one live 5 USDC payment through an x402 style paid resource were judged by
 the app itself, and an invoice paid 1 stroop short, 19.9999999 of 20 XLM,
 stays open with the exact shortfall named: agent ready Stellar payment
@@ -11,8 +11,9 @@ https://orbit-invoice.branch-plume.workers.dev
 Demo video, 90 seconds: https://youtu.be/MLPdmLiK_T8
 
 Click **One stroop short, refused** and the app re-asks Horizon testnet live.
-The hosted demo keeps invoices in memory and reseeds on restart; the Node
-server below is the persistent version.
+Invoices created on the hosted demo persist in a Cloudflare Durable Object
+(SQLite storage), so a created invoice stays readable across isolates and
+restarts; the Node server below persists to one JSON file instead.
 
 A freelancer creates a payment request with an amount, a destination account
 and a short description. Orbit Invoice gives back a prefilled SEP-0007
@@ -47,7 +48,7 @@ dependencies.
 ```
 git clone https://github.com/R453L/orbit-invoice
 cd orbit-invoice
-npm run check  # secret scan plus 36 tests, offline, a few seconds
+npm run check  # secret scan plus 38 tests, offline, a few seconds
 npm start    # http://localhost:3000
 ```
 
@@ -295,11 +296,12 @@ settlement header on a settling proof, against a mocked Horizon.
 
 `Dockerfile` and `render.yaml` are in the repo and need no secrets, because
 the app holds no keys. Any Node 20 host works with `npm start` and `PORT`.
-Storage is one JSON file, so a hosted demo on an ephemeral disk reseeds the
-three proof invoices on boot, which is the behaviour a judge wants anyway.
+Node storage is one JSON file, so a fresh clone reseeds the three proof
+invoices on boot, which is the behaviour a judge wants anyway.
 The live demo above runs `src/worker.js` on Cloudflare Workers, serving the
 same screens and API from the same invoice and verification modules, with
-invoices in memory seeded from `src/seed.js`.
+invoices persisted in a Durable Object (`InvoiceStore`, SQLite storage) and
+the three proof cases seeded from `src/seed.js` as read-only fallback.
 `python3 scripts/deploy-cloudflare.py` redeploys it.
 
 ![How a payment is judged](demo/architecture.svg)
@@ -321,7 +323,7 @@ invoices in memory seeded from `src/seed.js`.
   `src/verify.js`, so the x402 door cannot drift from the screens.
 - `src/server.js` serves the screens and the API from one process, with the
   verifier injectable so the end to end tests run the real HTTP layer offline.
-- `test/` runs 36 tests, including the three recorded Horizon responses from
+- `test/` runs 38 tests, including the three recorded Horizon responses from
   the transactions above, so the response shapes are real rather than imagined.
 
 ## What does not run yet, stated plainly

@@ -11,7 +11,7 @@ Orbit Invoice
 
 ## One line summary
 
-36 of 36 tests pass, 3 real testnet XLM transactions and one live 5 USDC
+38 of 38 tests pass, 3 real testnet XLM transactions and one live 5 USDC
 payment through an x402 style paid resource were judged by the app itself,
 and an invoice paid 1 stroop short, 19.9999999 of 20 XLM, stays open with
 the exact shortfall named, because the checker reads Horizon instead of
@@ -154,7 +154,7 @@ judge who cannot get it running cannot score it.
   Horizon before it retries anything, so a retry cannot pay twice. That
   happened twice while I was building it, and the guard held.
 
-Thirty-six tests pass offline. Three of them replay the real Horizon responses
+Thirty-eight tests pass offline. Three of them replay the real Horizon responses
 from the transactions above through the real HTTP layer, so the response
 shapes are real rather than imagined, and the rest cover exact stroop
 arithmetic, checksum and seed refusal, the memo limit, each refusal reason by
@@ -217,7 +217,7 @@ the destination amount and asset Horizon records, issuer included, and a
 lookalike asset arriving by path payment is refused by name. The API
 describes itself at `GET /openapi.json`, and if Horizon is unreachable or
 rate limiting the API retries with backoff, then answers 502 with code
-`HORIZON_UNAVAILABLE`, never a false refusal. Thirty six tests cover
+`HORIZON_UNAVAILABLE`, never a false refusal. Thirty-eight tests cover
 these paths, including the MCP server over real stdio.
 
 ### What does not run yet
@@ -227,8 +227,9 @@ in code, tests and on the testnet ledger, with the issuer checked as
 strictly as the amount, and a same-code lookalike from another issuer is
 refused by name. There is no account system, which means whoever holds an invoice link
 can see that invoice: fine for a testnet demo, not fine for a business. There
-is no custody and no escrow. Storage is one JSON file, enough for a single
-process and not a database. Checking happens on request and pages through
+is no custody and no escrow. Storage on the hosted demo is one Cloudflare
+Durable Object with SQLite, and the Node server uses one JSON file, enough
+for a single process and not a multi-tenant database. Checking happens on request and pages through
 the destination's 250 most recent transactions, so it is not yet a background
 stream, and there is no Soroban contract here. The x402 door borrows the
 402 shape and the facilitator verify and settle calls; full x402 protocol
@@ -244,8 +245,8 @@ already run.
 Live demo: https://orbit-invoice.branch-plume.workers.dev
 Open it, click **One stroop short, refused**. No install, no account, no hash
 to paste: the app asks Horizon testnet live and names the missing stroop.
-The hosted demo keeps invoices in memory and reseeds the three proof cases on
-restart. Or run it yourself: `npm test && npm start`, open
+Invoices created on the hosted demo persist in a Cloudflare Durable Object,
+and the three proof cases are always seeded. Or run it yourself: `npm test && npm start`, open
 http://localhost:3000, same click, persistent store.
 
 ### The full path

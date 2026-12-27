@@ -145,3 +145,30 @@ test("MCP over real stdio: create, list, quote and unknown tool", async () => {
     assert.equal(byId[5].error.code, -32603);
   } finally { child.kill(); server.close(); }
 });
+
+test("worker persistence: POST then GET through the Durable Object store", async () => {
+  const rows = new Map();
+  const stub = { fetch: async (url, init) => {
+    const u = new URL(url);
+    const json = (body) => new Response(JSON.stringify(body), { headers: { "content-type": "application/json" } });
+    if (u.pathname === "/get") return json(rows.get(u.searchParams.get("id")) ?? null);
+    if (u.pathname === "/put") { const inv = JSON.parse(init.body); rows.set(inv.id, inv); return json(inv); }
+    return json([...rows.values()].reverse());
+  } };
+  const env = { ASSETS: { fetch: async () => new Response("asset", { status: 200 }) },
+    INVOICE_STORE: { idFromName: () => "invoices", get: () => stub } };
+  const created = await worker.fetch(new Request("https://demo.test/api/invoices", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ destination: "GBXUQHVZAZQL2WAIMMA6YYXHLYGKARAFUYK42G53WSDO5337SODZ2RIR",
+      amount: "1.5", description: "persistence test" }) }), env);
+  assert.equal(created.status, 201);
+  const { invoice } = await created.json();
+  for (let n = 0; n < 3; n++) {
+    const got = await worker.fetch(new Request(`https://demo.test/api/invoices/${invoice.id}`), env);
+    assert.equal(got.status, 200);
+    assert.equal((await got.json()).invoice.id, invoice.id);
+  }
+  const listed = await (await worker.fetch(new Request("https://demo.test/api/invoices"), env)).json();
+  assert.ok(listed.invoices.some((i) => i.id === invoice.id));
+  assert.ok(listed.invoices.some((i) => i.id === "HVP-apUNtcnh"), "seeded proof invoices still listed");
+});

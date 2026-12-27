@@ -120,7 +120,7 @@ export function withCodes(result, invoice) {
   if (result.ok) return { ...result, reasonCodes: [] };
   const due = BigInt(invoice.amountStroops);
   const paid = BigInt(result.paidStroops ?? "0");
-  const reasonCodes = (result.reasons ?? []).map((message) => {
+  const reasonCodes = [...new Set(result.reasons ?? [])].map((message) => {
     const code = CODE_FOR.find(([re]) => re.test(message))?.[1] ?? "REFUSED";
     const entry = { code, message };
     if (code === "UNDERPAID" && paid < due) {
@@ -132,7 +132,7 @@ export function withCodes(result, invoice) {
     }
     return entry;
   });
-  return { ...result, reasonCodes };
+  return { ...result, reasons: [...new Set(result.reasons ?? [])], reasonCodes };
 }
 
 // Aggregate every successful transaction carrying this invoice's memo.
@@ -140,8 +140,13 @@ export function withCodes(result, invoice) {
 // actually settle: the memo is the invoice's identity, not one hash.
 export function evaluateTransactions(invoice, entries) {
   const asset = assetOf(invoice);
-  const matching = (entries ?? []).filter(({ tx }) =>
-    tx && tx.successful === true && tx.memo_type === "text" && tx.memo === invoice.memo);
+  const seenTx = new Set();
+  const matching = (entries ?? []).filter(({ tx }) => {
+    if (!tx || tx.successful !== true || tx.memo_type !== "text" || tx.memo !== invoice.memo) return false;
+    if (tx.hash && seenTx.has(tx.hash)) return false; // Horizon pages can overlap; count each tx once
+    if (tx.hash) seenTx.add(tx.hash);
+    return true;
+  });
   if (!matching.length) {
     return withCodes({ ok: false, paidStroops: "0",
       reasons: [`no transaction with memo ${invoice.memo} found for this destination on Horizon testnet`] }, invoice);
@@ -150,7 +155,10 @@ export function evaluateTransactions(invoice, entries) {
   for (const { tx, operations } of matching) {
     const ops = (operations ?? []).filter((op) => isPaymentOp(op) &&
       op.transaction_successful !== false && op.to === invoice.destination && matchesAsset(op, asset));
+    const seenOps = new Set();
     for (const op of ops) {
+      if (op.id && seenOps.has(op.id)) continue;
+      if (op.id) seenOps.add(op.id);
       try { const s = toStroops(op.amount); paid += s;
         parts.push({ transactionHash: tx.hash, ledger: tx.ledger, closedAt: tx.created_at,
           from: op.from, amount: fromStroops(s),
