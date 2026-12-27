@@ -1,0 +1,152 @@
+{
+  "network": "Stellar testnet",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "runAt": "2026-12-26T15:29:25.242Z",
+  "asset": {
+    "code": "USDC",
+    "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+  },
+  "payer": "GCM4KCETD7QSZKR4P4AYE37D4GZKEETSTCJZQVUKBPR6G3D7DECRGGF5",
+  "payee": "GBXUQHVZAZQL2WAIMMA6YYXHLYGKARAFUYK42G53WSDO5337SODZ2RIR",
+  "trustlines": [
+    {
+      "label": "payer",
+      "transactionHash": "2f0ef35c23af4a257a01bb4c2cacbed59e7ed8f225c1d1977844605cb2679fe2",
+      "ledger": 6455066
+    },
+    {
+      "label": "payee",
+      "transactionHash": "f38ea88f41e0ebeccb5b75f9ce5c6a0f6bfd36a7f2c2c644eb700da8ff71f432",
+      "ledger": 6455068
+    }
+  ],
+  "steps": [
+    {
+      "step": "POST /api/x402/resource",
+      "status": 402,
+      "accepts": {
+        "scheme": "stellar-testnet-memo",
+        "network": "stellar-testnet",
+        "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+        "assetCode": "USDC",
+        "assetIssuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+        "maxAmountRequired": "50000000",
+        "amount": "5",
+        "amountUnit": "USDC",
+        "payTo": "GBXUQHVZAZQL2WAIMMA6YYXHLYGKARAFUYK42G53WSDO5337SODZ2RIR",
+        "memo": "OI1-h73_URRcCLxV",
+        "memoType": "MEMO_TEXT",
+        "invoiceId": "h73_URRcCLxV",
+        "paymentUri": "web+stellar:pay?destination=GBXUQHVZAZQL2WAIMMA6YYXHLYGKARAFUYK42G53WSDO5337SODZ2RIR&amount=5&memo=OI1-h73_URRcCLxV&memo_type=MEMO_TEXT&network_passphrase=Test+SDF+Network+%3B+September+2015&msg=Agent+report%2C+paid+in+testnet+USDC&origin_domain=orbit-invoice.local&asset_code=USDC&asset_issuer=GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+        "settle": "/api/x402/settle/h73_URRcCLxV",
+        "resource": "/api/x402/resource/h73_URRcCLxV",
+        "proofHeader": "X-PAYMENT",
+        "proofFormat": "transaction hash, or base64 JSON {\"transactionHash\": \"...\"}; retry GET resource with this header after paying",
+        "extra": {
+          "settlement": "pay the exact amount to payTo with memo, then POST settle; installments and top-ups with the same memo add up",
+          "refusal": "a short payment returns HTTP 402 again with reasonCodes and the exact shortfallStroops, never a bare not paid",
+          "custody": "none, payment goes wallet to wallet, this server holds no keys"
+        }
+      }
+    },
+    {
+      "step": "GET resource without proof",
+      "status": 402
+    },
+    {
+      "step": "GET resource with wrong proof hash",
+      "status": 402,
+      "proofHash": "feaa5b1198903a3f3597e189b885501e19a03291c49503257754e4a91fb371b3",
+      "reasonCodes": [
+        {
+          "code": "MEMO_MISMATCH",
+          "message": "memo does not match this invoice"
+        },
+        {
+          "code": "WRONG_ASSET",
+          "message": "payment asset is not USDC issued by GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        }
+      ]
+    },
+    {
+      "step": "GET resource with X-PAYMENT proof",
+      "status": 200,
+      "settlementHeader": "eyJzdWNjZXNzIjp0cnVlLCJuZXR3b3JrIjoic3RlbGxhci10ZXN0bmV0IiwiaW52b2ljZUlkIjoiaDczX1VSUmNDTHhWIiwidHJhbnNhY3Rpb25IYXNoIjoiMGJkYjY1ODVkNTI0NmExYTdjZWY2OGIxZTI1MjEzNDA2OTVhODFjOTQzNmEwZmRiYTFmY2FhYTJlMzFkZWNkZCIsImFtb3VudFBhaWQiOiI1IiwiYXNzZXQiOnsiY29kZSI6IlVTREMiLCJpc3N1ZXIiOiJHQkJENDdJRjZMV0s3UDdNREVWU0NXUjdEUFVXVjNOWTNEVFFFVkZMNE5BVDRBUUgzWkxMRkxBNSJ9fQ==",
+      "resource": {
+        "kind": "paid-invoice-report",
+        "invoiceId": "h73_URRcCLxV",
+        "description": "Agent report, paid in testnet USDC",
+        "amount": "5",
+        "asset": {
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "payTo": "GBXUQHVZAZQL2WAIMMA6YYXHLYGKARAFUYK42G53WSDO5337SODZ2RIR",
+        "memo": "OI1-h73_URRcCLxV",
+        "status": "paid",
+        "payment": {
+          "transactionHash": "0bdb6585d5246a1a7cef68b1e2521340695a81c9436a0fdba1fcaaa2e31decdd",
+          "ledger": 6455073,
+          "closedAt": "2026-12-26T15:30:25Z",
+          "from": "GCM4KCETD7QSZKR4P4AYE37D4GZKEETSTCJZQVUKBPR6G3D7DECRGGF5",
+          "amountPaid": "5",
+          "overpaidBy": "0",
+          "explorerUrl": "https://stellar.expert/explorer/testnet/tx/0bdb6585d5246a1a7cef68b1e2521340695a81c9436a0fdba1fcaaa2e31decdd",
+          "verifiedFrom": "Horizon testnet",
+          "asset": {
+            "code": "USDC",
+            "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+          }
+        },
+        "note": "This resource was unlocked by a payment judged on Horizon testnet, not by the proof header alone."
+      }
+    }
+  ],
+  "pathPayment": {
+    "transactionHash": "4b6706df4f5238e98de3bcef162c1c883444514aa99abb4e7d57917ac6e97db4",
+    "ledger": 6455071,
+    "sentXlm": "20",
+    "quotedUsdc": "33.7700577",
+    "explorerUrl": "https://stellar.expert/explorer/testnet/tx/4b6706df4f5238e98de3bcef162c1c883444514aa99abb4e7d57917ac6e97db4"
+  },
+  "payerUsdcBeforeInvoice": "33.7700577",
+  "invoice": {
+    "id": "h73_URRcCLxV",
+    "memo": "OI1-h73_URRcCLxV",
+    "amount": "5",
+    "asset": {
+      "code": "USDC",
+      "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+    }
+  },
+  "payment": {
+    "transactionHash": "0bdb6585d5246a1a7cef68b1e2521340695a81c9436a0fdba1fcaaa2e31decdd",
+    "ledger": 6455073,
+    "closedAt": "2026-12-26T15:30:25Z",
+    "amount": "5",
+    "asset": {
+      "code": "USDC",
+      "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+    },
+    "explorerUrl": "https://stellar.expert/explorer/testnet/tx/0bdb6585d5246a1a7cef68b1e2521340695a81c9436a0fdba1fcaaa2e31decdd",
+    "horizonUrl": "https://horizon-testnet.stellar.org/transactions/0bdb6585d5246a1a7cef68b1e2521340695a81c9436a0fdba1fcaaa2e31decdd"
+  },
+  "appResult": {
+    "status": "paid",
+    "payment": {
+      "transactionHash": "0bdb6585d5246a1a7cef68b1e2521340695a81c9436a0fdba1fcaaa2e31decdd",
+      "ledger": 6455073,
+      "closedAt": "2026-12-26T15:30:25Z",
+      "from": "GCM4KCETD7QSZKR4P4AYE37D4GZKEETSTCJZQVUKBPR6G3D7DECRGGF5",
+      "amountPaid": "5",
+      "overpaidBy": "0",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/0bdb6585d5246a1a7cef68b1e2521340695a81c9436a0fdba1fcaaa2e31decdd",
+      "verifiedFrom": "Horizon testnet",
+      "asset": {
+        "code": "USDC",
+        "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      }
+    }
+  },
+  "payeeUsdcAfter": "5.0000000"
+}
