@@ -1,0 +1,15 @@
+data/
+*.tmp
+*.log
+.env
+.env.*
+!.env.example
+node_modules/
+coverage/
+.DS_Store
+# Demo video ships by link, not in git history (6.6 MB old cut)
+demo/*.mp4
+# Internal notes, never publish
+ELIGIBILITY.md
+AUDIT-*.md
+.demo-build/
