@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
+<rect width="1200" height="420" fill="#FDF8EE"/>
+<text x="40" y="48" font-family="sans-serif" font-size="30" font-weight="bold" fill="#1B3A5C">Orbit Invoice: how a payment is judged</text>
+<g font-family="sans-serif" font-size="19" fill="#1A1A1A">
+<rect x="40" y="90" width="240" height="110" rx="12" fill="#E8EEF5" stroke="#1B4F72" stroke-width="3"/>
+<text x="60" y="128" font-weight="bold">Freelancer or agent</text><text x="60" y="158">Web screens, JSON API</text><text x="60" y="184">or MCP tools</text>
+<rect x="350" y="90" width="240" height="110" rx="12" fill="#E8EEF5" stroke="#1B4F72" stroke-width="3"/>
+<text x="370" y="128" font-weight="bold">Invoice + memo</text><text x="370" y="158">Amount in stroops</text><text x="370" y="184">SEP-0007 pay link</text>
+<rect x="660" y="90" width="240" height="110" rx="12" fill="#FEF3C7" stroke="#92400E" stroke-width="3"/>
+<text x="680" y="128" font-weight="bold">Payer wallet</text><text x="680" y="158">Pays destination</text><text x="680" y="184">directly, no custody</text>
+<rect x="660" y="260" width="240" height="110" rx="12" fill="#E8EEF5" stroke="#1B4F72" stroke-width="3"/>
+<text x="680" y="298" font-weight="bold">Horizon testnet</text><text x="680" y="328">Transactions by memo</text><text x="680" y="354">ledger result + amount</text>
+<rect x="350" y="260" width="240" height="110" rx="12" fill="#EAF4EC" stroke="#14632E" stroke-width="3"/>
+<text x="370" y="298" font-weight="bold">verify.js decides</text><text x="370" y="328">Memo, destination, asset</text><text x="370" y="354">amount to the stroop</text>
+<rect x="40" y="260" width="240" height="110" rx="12" fill="#EAF4EC" stroke="#14632E" stroke-width="3"/>
+<text x="60" y="298" font-weight="bold">Receipt or refusal</text><text x="60" y="328">Hash anyone can check</text><text x="60" y="354">or UNDERPAID + shortfall</text>
+</g>
+<g stroke="#1B4F72" stroke-width="3" fill="none" marker-end="url(#a)">
+<path d="M280 145 H345"/><path d="M590 145 H655"/><path d="M780 200 V255"/><path d="M655 315 H595"/><path d="M345 315 H285"/>
+</g>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 Z" fill="#1B4F72"/></marker></defs>
+</svg>
