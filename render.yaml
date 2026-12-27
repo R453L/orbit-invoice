@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: orbit-invoice
+    runtime: node
+    plan: free
+    buildCommand: "true"   # zero dependencies, nothing to install
+    startCommand: node src/server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
