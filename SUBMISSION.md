@@ -264,7 +264,7 @@ transaction carrying the invoice memo, so the refusal you see is the app
 judging the ledger again rather than showing you a saved picture. Only that
 one step needs an internet connection.
 
-Demo video: https://youtu.be/MLPdmLiK_T8. It runs 90 seconds and shows the product
+Demo video: https://youtu.be/hqAr34HTUzE. It runs 90 seconds and shows the product
 running: the seeded proof cases, the one-stroop refusal re-checked live,
 the x402 paid resource loop in USDC, and the receipts. The live demo above is the fastest way to re-run the
 one-stroop check yourself.
@@ -280,6 +280,6 @@ and check, which I would rather rely on than on any claim about the process.
 
 - Repository: https://github.com/R453L/orbit-invoice, public, MIT licensed
 - Live demo: https://orbit-invoice.branch-plume.workers.dev
-- Demo video: https://youtu.be/MLPdmLiK_T8
+- Demo video: https://youtu.be/hqAr34HTUzE
 - Testnet transactions: the three XLM hashes above plus the 5 USDC payment `0bdb6585d5246a1a7cef68b1e2521340695a81c9436a0fdba1fcaaa2e31decdd`
 - Team: solo

@@ -8,7 +8,7 @@ requests with receipts anyone can verify.
 
 Live demo, no install, seeded with the three proof cases:
 https://orbit-invoice.branch-plume.workers.dev
-Demo video, 90 seconds: https://youtu.be/MLPdmLiK_T8
+Demo video, 90 seconds: https://youtu.be/hqAr34HTUzE
 
 Click **One stroop short, refused** and the app re-asks Horizon testnet live.
 Invoices created on the hosted demo persist in a Cloudflare Durable Object
