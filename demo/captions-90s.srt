@@ -1,0 +1,44 @@
+1
+00:00:01,600 --> 00:00:10,740
+A client abroad says they paid. You say the invoice
+is still open. Orbit Invoice settles that from the
+ledger, not from a screenshot.
+
+2
+00:00:11,240 --> 00:00:29,486
+This invoice asked for 20 XLM. I paid 19.9999999 on
+purpose. Nobody pasted a hash. The app asked Horizon
+for every transaction with this memo, and came back
+UNDERPAID, short by exactly one stroop, with a link
+to top up that stroop.
+
+3
+00:00:29,986 --> 00:00:38,911
+The exact payment closes with ledger, hash and
+explorer link. The overpaid one records the extra
+1.25 instead of swallowing it.
+
+4
+00:00:39,411 --> 00:00:48,112
+Thirty-six tests, offline, no install step. Three
+replay real Horizon responses, and a secret scan
+gates every publish.
+
+5
+00:00:48,612 --> 00:01:05,370
+For an agent, the same checker is an x402 style paid
+resource. The first request answers 402 with amount,
+asset, memo and payTo. A wrong proof answers 402
+again, with the reasons named.
+
+6
+00:01:05,870 --> 00:01:19,316
+Then the real payment: 5 testnet USDC, issued by
+Circle's testnet issuer. The retry carries the hash
+in the X-PAYMENT header, Horizon judges it, and the
+resource unlocks with 200.
+
+7
+00:01:19,816 --> 00:01:25,188
+Testnet only, no custody, no keys. Everything
+claimed here runs from a clone.
